@@ -28,7 +28,7 @@
 .skills-directory button,
 .skills-directory input,
 .skills-directory select {
-  font: inherit;
+  font-style: inherit;
 }
 
 .skills-directory button,
@@ -69,16 +69,6 @@
   padding: 32px 5% 50px;
 }
 
-.skills-directory .secondary-button {
-  color: var(--blue);
-  background: white;
-  border-color: #b9ccec;
-}
-
-.skills-directory .secondary-button:hover {
-  background: #f0f6ff;
-}
-
 .skills-directory .body-container {
   display: grid;
   grid-template-columns: 400px minmax(0, 1fr);
@@ -93,48 +83,7 @@
   font-size: 12px;
 }
 
-.skills-directory .modal-backdrop {
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  padding: 24px;
-  background: rgb(16 35 61 / 50%);
-}
-
-.skills-directory .modal-profile-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 28px;
-  padding-right: 25px;
-}
-
 @media (max-width: 1050px) {
-  .skills-directory .topbar {
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
-  .skills-directory .navigation {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    margin: 0;
-    gap: 22px;
-  }
-
-  .skills-directory .navigation a {
-    padding: 10px 0;
-  }
-
-  .skills-directory .account {
-    margin-left: auto;
-  }
 
   .skills-directory .body-container {
     grid-template-columns: 400px minmax(0, 1fr);
@@ -150,36 +99,9 @@
   .skills-directory .body-container {
     grid-template-columns: 1fr;
   }
-
-  .skills-directory .profile-card {
-    padding: 16px;
-  }
 }
 
 .skills-directory {
   color: #172b4d;
   background: #f5f7fb;
-}
-
-.skills-directory .navigation button {
-  padding: 25px 0 22px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  color: #52647c;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-@media (max-width: 1050px) {
-  .skills-directory .navigation button {
-    padding: 10px 0;
-  }
-}
-
-@media (max-width: 650px) {
-  .skills-directory .account {
-    flex-wrap: wrap;
-    white-space: normal;
-  }
 }
