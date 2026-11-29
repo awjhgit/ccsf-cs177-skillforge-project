@@ -51,12 +51,15 @@
   text-decoration: underline;
 }
 
-.skills-directory button:focus-visible,
-.skills-directory a:focus-visible,
-.skills-directory input:focus-visible,
+.skills-directory select {
+  padding: 8px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.10 ease;
+}
+
 .skills-directory select:focus-visible {
-  outline: 3px solid #9ac2ff;
-  outline-offset: 2px;
+  outline: none;
+  border-color: #9ac2ff;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0), 0 0 6px 2px #9ac2ff34;
 }
 
 .skills-directory {
