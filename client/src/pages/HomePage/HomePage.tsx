@@ -1,3 +1,4 @@
+import Button from "../../components/Button/Button";
 import { useRedirect } from "../../hooks/useRedirect";
 import type { User } from "../../types/user";
 import "./HomePage.css";
@@ -16,18 +17,20 @@ export default function HomePage({ currentUser }: HomePageProps) {
         work done!
       </div>
       <div className="home-buttons">
-        <button
-          className="button blue-button"
+        <Button
+          className="home-page-button"
+          type="button"
+          isPrimary={true}
+          text={currentUser ? "Search for Profiles" : "Log In"}
           onClick={currentUser ? goToSearch : goToLogin}
-        >
-          {currentUser ? "Search for Profiles" : "Log In"}
-        </button>
-        <button
-          className="button white-button"
+        />
+        <Button
+          className="home-page-button"
+          type="button"
+          isPrimary={false}
+          text={currentUser ? "View My Profile" : "Register"}
           onClick={currentUser ? goToProfile : goToRegister}
-        >
-          {currentUser ? "View My Profile" : "Register"}
-        </button>
+        />
       </div>
       <div className="subhead">
         Skill Forge is a peer-to-peer marketplace dedicated to making skill

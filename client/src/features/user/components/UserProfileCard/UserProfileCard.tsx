@@ -51,9 +51,15 @@ export default function UserProfileCard({
         </div>
       </div>
       <div className="card-buttons">
-        <Button isPrimary={false} text="View Profile" onClick={() => {}} />
+        <Button
+          isPrimary={false}
+          type="button"
+          text="View Profile"
+          onClick={() => {}}
+        />
         <Button
           isPrimary={true}
+          type="button"
           text="Connect"
           onClick={() => onConnectClick(profile)}
         />

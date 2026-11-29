@@ -4,6 +4,7 @@ import { useRedirect } from "../../hooks/useRedirect";
 import { getInitials } from "../../utils/user";
 import type { User } from "../../types/user";
 import "./Header.css";
+import Button from "../Button/Button";
 
 interface HeaderProps {
   currentUser: User | null;
@@ -64,7 +65,7 @@ export default function Header({
   }
 
   const { goToLogin, goToRegister } = useRedirect();
-  
+
   return (
     <header className="topbar">
       <Link className="brand" to="/" aria-label="Skill Forge home">
@@ -95,31 +96,29 @@ export default function Header({
               {getInitials(currentUser.name)}
             </span>
             <span>{currentUser.name}</span>
-            <button
-              type="button"
-              className="secondary-button"
+            <Button
+              isPrimary={false}
+              text={loggingOut ? "Logging out…" : "Log Out"}
               onClick={handleLogout}
+              type="button"
               disabled={loggingOut}
-            >
-              {loggingOut ? "Logging out…" : "Log Out"}
-            </button>
+            />
           </>
         ) : (
           <>
-            <button
-              type="button"
-              className="secondary-button"
+            <Button
+              isPrimary={false}
+              text="Register"
               onClick={goToRegister}
-            >
-              Register
-            </button>
-            <button
               type="button"
-              className="primary-button"
+            />
+
+            <Button
+              isPrimary={true}
+              text="Log In"
               onClick={goToLogin}
-            >
-              Log In
-            </button>
+              type="button"
+            />
           </>
         )}
       </div>
