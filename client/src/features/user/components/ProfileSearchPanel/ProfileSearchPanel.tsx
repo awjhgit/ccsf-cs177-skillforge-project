@@ -1,5 +1,6 @@
 import type { SubmitEvent } from "react";
 import ProfileFilterSelectBar from "../ProfileFilterSelectBar/ProfileFilterSelectBar";
+import Button from "../../../../components/Button/Button";
 import "./ProfileSearchPanel.css";
 
 interface ProfileSearchPanelProps {
@@ -54,9 +55,7 @@ export default function ProfileSearchPanel({
         </div>
       </div>
       <div className="search-button-container">
-        <button className="search-button" type="submit">
-          Search
-        </button>
+        <Button isPrimary={true} text="Search" onClick={() => {}} />
       </div>
     </section>
   );

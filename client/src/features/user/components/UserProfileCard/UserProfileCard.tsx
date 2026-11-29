@@ -1,17 +1,17 @@
 import type { UserProfile } from "../../types";
 import { getFullName, getNameInitials } from "../../utils/userName";
+import Button from "../../../../components/Button/Button";
 import "./UserProfileCard.css";
 
 interface UserProfileCardProps {
   profile: UserProfile | null;
-  onConnectClick: (profile : UserProfile) => void;
+  onConnectClick: (profile: UserProfile) => void;
 }
 
 export default function UserProfileCard({
   profile,
   onConnectClick,
 }: UserProfileCardProps) {
-
   if (!profile) {
     return (
       <section className="profile-card-container">
@@ -51,20 +51,12 @@ export default function UserProfileCard({
         </div>
       </div>
       <div className="card-buttons">
-        <button
-          type="button"
-          className="profile-button view-profile-button"
-          onClick={() => {}}
-        >
-          View Profile
-        </button>
-        <button
-          type="button"
-          className="profile-button connect-button"
-          onClick={()=>onConnectClick(profile)}
-        >
-          Connect
-        </button>
+        <Button isPrimary={false} text="View Profile" onClick={() => {}} />
+        <Button
+          isPrimary={true}
+          text="Connect"
+          onClick={() => onConnectClick(profile)}
+        />
       </div>
     </section>
   );

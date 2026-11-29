@@ -102,38 +102,3 @@
     gap: 20px;
     align-items: center;
 }
-
-
-.profile-card-container .profile-button {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 10px 17px;
-    border: 1px solid transparent;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 650;
-    transition: background 0.15s ease;
-}
-
-.profile-card-container .view-profile-button {
-    background: white;
-    color: #1769e0;
-    border-color: #b9ccec;
-}
-
-.profile-card-container .view-profile-button:hover {
-    background: #f0f6ff;
-}
-
-.profile-card-container .connect-button {
-    background: #1769e0;
-    color: white;
-    border-color: #125ccc;
-}
-
-.profile-card-container .connect-button:hover {
-    background: #104da8;
-}
