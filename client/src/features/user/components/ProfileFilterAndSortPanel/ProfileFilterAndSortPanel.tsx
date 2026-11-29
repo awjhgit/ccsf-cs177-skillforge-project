@@ -10,6 +10,7 @@ import "./ProfileFilterAndSortPanel.css";
 
 interface ProfileFilterAndSortPanelProps {
   availableSkills: string[];
+  availableSkillsWithFilter: string[];
 
   // from filter hooks
   filters: ProfileFilters;
@@ -28,6 +29,7 @@ interface ProfileFilterAndSortPanelProps {
 
 export default function ProfileFilterAndSortPanel({
   availableSkills,
+  availableSkillsWithFilter,
   filters,
   toggleSkill,
   resetFilters,
@@ -58,7 +60,9 @@ export default function ProfileFilterAndSortPanel({
       <div className="skill-filter-options-container">
         <ProfileFilterSelectBar
           filters={filters}
-          availableSkills={availableSkills}
+          availableSkills={
+            hasActiveFilters ? availableSkillsWithFilter : availableSkills
+          }
           hasActiveFilters={hasActiveFilters}
           onToggleSkill={toggleSkill}
           onReset={resetFilters}

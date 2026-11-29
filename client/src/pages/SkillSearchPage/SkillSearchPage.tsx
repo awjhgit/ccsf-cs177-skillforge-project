@@ -73,7 +73,9 @@ export default function SkillSearchPage({
     // computed filtered & sorted results
     resultCount: mockresultCount,
     filteredAndSortedResults: mockfilteredAndSortedResults,
+    availableSkillsWithFilter: mockavailableSkillsWithFilter,
   } = useFilteredAndSortedProfiles(mockProfiles);
+
 
   // ===================================
   // Mock Data Setup -- End
@@ -95,6 +97,7 @@ export default function SkillSearchPage({
           <div className="search-results-container">
             <ProfileFilterAndSortPanel
               availableSkills={mockAvailableSkills}
+              availableSkillsWithFilter={mockavailableSkillsWithFilter}
               filters={mockfilters}
               toggleSkill={mocktoggleSkill}
               resetFilters={mockresetFilters}

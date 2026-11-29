@@ -22,6 +22,16 @@ export function useFilteredAndSortedProfiles(profiles: UserProfile[]) {
 
   const resultCount = filteredAndSortedResults.length;
 
+  const availableSkillsWithFilter = useMemo(()=>{
+    const skillSet = new Set<string>
+    for(const profile of filteredAndSortedResults){
+      for(const skill of profile.skills){
+        skillSet.add(skill);
+      }
+    }
+    return Array.from(skillSet).sort((a,b) => a.localeCompare(b));
+  }, [filteredAndSortedResults]);
+
   return {
     // from filter hooks
     filters,
@@ -33,7 +43,10 @@ export function useFilteredAndSortedProfiles(profiles: UserProfile[]) {
     sort,
     setSortOption,
     setSortDirection,
+    
+    // results
     resultCount,
     filteredAndSortedResults,
+    availableSkillsWithFilter
   };
 }
