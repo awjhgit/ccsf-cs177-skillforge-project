@@ -4,12 +4,12 @@ import "./UserProfileCard.css";
 
 interface UserProfileCardProps {
   profile: UserProfile | null;
-  onConnect?: () => void;
+  onConnectClick: (profile : UserProfile) => void;
 }
 
 export default function UserProfileCard({
   profile,
-  onConnect,
+  onConnectClick,
 }: UserProfileCardProps) {
 
   if (!profile) {
@@ -61,7 +61,7 @@ export default function UserProfileCard({
         <button
           type="button"
           className="profile-button connect-button"
-          onClick={onConnect}
+          onClick={()=>onConnectClick(profile)}
         >
           Connect
         </button>

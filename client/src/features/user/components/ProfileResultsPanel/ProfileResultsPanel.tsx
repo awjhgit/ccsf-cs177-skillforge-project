@@ -1,16 +1,18 @@
 import type { UserProfile } from "../../types";
 import UserProfileCard from "../UserProfileCard/UserProfileCard";
-import "./ProfileResultsPanel.css"
+import "./ProfileResultsPanel.css";
 
 interface ProfileResultsPanelProps {
   results: UserProfile[];
   resultCount: number;
+  onConnectClick: (profile: UserProfile) => void;
   onResetFilters: () => void;
 }
 
 export default function ProfileResultsPanel({
   results,
   resultCount,
+  onConnectClick,
   onResetFilters,
 }: ProfileResultsPanelProps) {
   const haveResults = resultCount != 0;
@@ -20,9 +22,7 @@ export default function ProfileResultsPanel({
       <section className="profile-result-panel">
         <div className="no-results-container">
           <h2>No matching profiles found</h2>
-          <p>
-            Try another skill or remove some filters to see more profiles.
-          </p>
+          <p>Try another skill or remove some filters to see more profiles.</p>
           <button
             type="button"
             className="reset-filters-button"
@@ -42,7 +42,7 @@ export default function ProfileResultsPanel({
           <UserProfileCard
             key={profile.id}
             profile={profile}
-            onConnect={() => {}}
+            onConnectClick={onConnectClick}
           />
         ))}
       </div>

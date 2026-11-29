@@ -10,6 +10,8 @@ import {
   ProfileResultsPanel,
 } from "../../features/user/index";
 import { mockDirectoryProfiles } from "./mockProfiles";
+import { ConnectionRequestModal } from "../../features/connections";
+import { Modal, useModal } from "../../components/Modal/index";
 
 interface SkillsSearchPageProps {
   logoutError: string;
@@ -76,10 +78,22 @@ export default function SkillSearchPage({
     availableSkillsWithFilter: mockavailableSkillsWithFilter,
   } = useFilteredAndSortedProfiles(mockProfiles);
 
+  const {
+    isOpen: modalIsOpen,
+    payload: modalPayload,
+    open: modalOpen,
+    close: modalClose,
+  } = useModal<UserProfile>();
+
+  // defined method to open connection request modal
+  function onConnectionClick(profile: UserProfile) {
+    modalOpen(profile);
+  }
 
   // ===================================
   // Mock Data Setup -- End
   // ===================================
+
   return (
     <div className="skills-directory">
       <main id="directory" className="page">
@@ -110,8 +124,22 @@ export default function SkillSearchPage({
             <ProfileResultsPanel
               results={mockfilteredAndSortedResults}
               resultCount={mockresultCount}
+              onConnectClick={onConnectionClick}
               onResetFilters={mockresetFilters}
             />
+          </div>
+
+          <div className="connection-request-container">
+            <Modal
+              isOpen={modalIsOpen}
+              onClose={modalClose}
+              title="Connection Request"
+            >
+              <ConnectionRequestModal
+                profileId={modalPayload?.id!}
+                profileName={modalPayload?.name.first!}
+              />
+            </Modal>
           </div>
         </div>
       </main>
