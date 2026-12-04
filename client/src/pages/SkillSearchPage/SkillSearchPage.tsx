@@ -136,6 +136,7 @@ export default function SkillSearchPage({
                 <ConnectionRequestForm
                   profileId={modalPayload?.id!}
                   profileName={modalPayload?.name.first!}
+                  onCancel={modalClose}
                 />
               </Modal>
             </div>

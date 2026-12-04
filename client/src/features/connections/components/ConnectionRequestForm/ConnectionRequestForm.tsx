@@ -5,11 +5,13 @@ import "./ConnectionRequestForm.css";
 interface ConnectionRequestFormProps {
   profileId: number;
   profileName: string;
+  onCancel: () => void;
 }
 
 export default function ConnectionRequestForm({
   profileId,
   profileName,
+  onCancel,
 }: ConnectionRequestFormProps) {
   // Set character limits for the request and title inputs
   const [detailsText, setDetailsText] = useState("");
@@ -18,6 +20,12 @@ export default function ConnectionRequestForm({
   const MAX_TITLE_LENGTH = 100;
   const remainingDetailsCharacters = MAX_DETAILS_LENGTH - detailsText.length;
   const remainingTitleCharacters = MAX_TITLE_LENGTH - titleText.length;
+
+  const handleSubmit = () => {
+    console.log("Request Title:", titleText);
+    console.log("Request Details:", detailsText);
+
+  };
 
   return (
     <section className="request-form-container">
@@ -54,8 +62,8 @@ export default function ConnectionRequestForm({
         </div>
       </div>
       <div className="request-form-buttons-container">
-        <Button isPrimary={false} text="Cancel" onClick={() => {}} />
-        <Button isPrimary={true} text="Submit" onClick={() => {}} />
+        <Button isPrimary={false} text="Cancel" onClick={onCancel} />
+        <Button isPrimary={true} text="Submit" onClick={handleSubmit} />
       </div>
     </section>
   );
