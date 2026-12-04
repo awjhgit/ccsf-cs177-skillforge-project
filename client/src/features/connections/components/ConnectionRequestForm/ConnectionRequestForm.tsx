@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "../../../../components/Button/Button";
 import "./ConnectionRequestForm.css";
 
@@ -10,34 +11,52 @@ export default function ConnectionRequestForm({
   profileId,
   profileName,
 }: ConnectionRequestFormProps) {
+  // Set character limits for the request and title inputs
+  const [detailsText, setDetailsText] = useState("");
+  const [titleText, setTitleText] = useState("");
+  const MAX_DETAILS_LENGTH = 500;
+  const MAX_TITLE_LENGTH = 100;
+  const remainingDetailsCharacters = MAX_DETAILS_LENGTH - detailsText.length;
+  const remainingTitleCharacters = MAX_TITLE_LENGTH - titleText.length;
+
   return (
-    <>
+    <section className="request-form-container">
       <p>
-        Send a request to {profileName} (profile id:{profileId})...
+        Send a connection request to: <strong>{profileName}</strong> (profile
+        id:{profileId})...
       </p>
-      <div className="request-header-container">
+      <div className="request-title-container">
         <label>
-          <div className="request-header-label">Title *</div>
+          <div className="input-header">Request Title *</div>
           <input
-            className="request-header-input"
+            className="request-title-input"
             placeholder="Reason for connecting"
+            onChange={(e) => setTitleText(e.target.value)}
+            maxLength={MAX_TITLE_LENGTH}
           />
         </label>
+        <div className="remaining-characters">
+          {remainingTitleCharacters} characters remaining
+        </div>
       </div>
       <div className="request-details-container">
-        <label>
-          <div className="request-details-header">Request Details *</div>
+        <label className="details-label">
+          <div className="input-header">Request Details *</div>
           <textarea
             className="request-details-input"
             placeholder="Provide any additional context or details"
+            onChange={(e) => setDetailsText(e.target.value)}
+            maxLength={MAX_DETAILS_LENGTH}
           />
         </label>
+        <div className="remaining-characters">
+          {remainingDetailsCharacters} characters remaining
+        </div>
       </div>
-      <div className="remaining-characters">Remaining characters</div>
       <div className="request-form-buttons-container">
-        <Button isPrimary={true} text="Submit Request" onClick={()=>{}} />
-        <Button isPrimary={false} text="Cancel" onClick={()=>{}} />
+        <Button isPrimary={false} text="Cancel" onClick={() => {}} />
+        <Button isPrimary={true} text="Submit" onClick={() => {}} />
       </div>
-    </>
+    </section>
   );
 }

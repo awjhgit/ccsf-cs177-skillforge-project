@@ -27,8 +27,10 @@
 
 .skills-directory button,
 .skills-directory input,
-.skills-directory select {
+.skills-directory select,
+.skills-directory textarea {
   font-style: inherit;
+  font-family: inherit;
 }
 
 .skills-directory button,
