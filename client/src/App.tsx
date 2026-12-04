@@ -49,14 +49,6 @@ export default function App() {
   }
 
   const isActive = currentUser?.status === "Active";
-  const mockUser: User = {
-    id: 1042,
-    name: "Maya Lin",
-    email: "maya.lin@example.com",
-    department: "Product Engineering",
-    role: "Admin",
-    status: "Active",
-  };
   return (
     <BrowserRouter>
       <Header
@@ -103,7 +95,13 @@ export default function App() {
         />
         <Route
           path="/profile/:profile_id"
-          element={<ProfilePage user={mockUser} onSessionExpired={()=>{}} />}
+          element={
+            <ProtectedRoute user={currentUser}>
+              <ProfilePage 
+              user={currentUser!} 
+              onSessionExpired={expireSession} />
+            </ProtectedRoute>
+          }
         />
         <Route
           path="/profile/edit"
