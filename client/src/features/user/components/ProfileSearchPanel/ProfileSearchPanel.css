@@ -15,6 +15,16 @@
     border: 1px solid #ccd8e8;
     border-radius: 8px;
     margin-bottom: 20px;
+
+    transition: border-color 0.15s ease, box-shadow 0.10 ease;
+}
+
+.search-bar-container:hover,
+.search-bar-container:focus-within
+{
+  outline: none;
+  border-color: #9ac2ff;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0), 0 0 6px 2px #9ac2ff34;
 }
 
 

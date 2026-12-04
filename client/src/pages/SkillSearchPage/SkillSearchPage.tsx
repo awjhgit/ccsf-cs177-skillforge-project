@@ -127,19 +127,18 @@ export default function SkillSearchPage({
               onConnectClick={onConnectionClick}
               onResetFilters={mockresetFilters}
             />
-          </div>
-
-          <div className="connection-request-container">
-            <Modal
-              isOpen={modalIsOpen}
-              onClose={modalClose}
-              title="Connection Request"
-            >
-              <ConnectionRequestModal
-                profileId={modalPayload?.id!}
-                profileName={modalPayload?.name.first!}
-              />
-            </Modal>
+            <div className="connection-request-container">
+              <Modal
+                isOpen={modalIsOpen}
+                onClose={modalClose}
+                title="Connection Request"
+              >
+                <ConnectionRequestModal
+                  profileId={modalPayload?.id!}
+                  profileName={modalPayload?.name.first!}
+                />
+              </Modal>
+            </div>
           </div>
         </div>
       </main>
