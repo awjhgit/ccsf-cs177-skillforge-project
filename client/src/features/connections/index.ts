@@ -1,1 +1,1 @@
-export {default as ConnectionRequestModal} from "./components/ConnectionRequestModal/ConnectionRequestModal";
+export {default as ConnectionRequestForm} from "./components/ConnectionRequestForm/ConnectionRequestForm";

@@ -10,7 +10,7 @@ import {
   ProfileResultsPanel,
 } from "../../features/user/index";
 import { mockDirectoryProfiles } from "./mockProfiles";
-import { ConnectionRequestModal } from "../../features/connections";
+import { ConnectionRequestForm } from "../../features/connections";
 import { Modal, useModal } from "../../components/Modal/index";
 
 interface SkillsSearchPageProps {
@@ -133,7 +133,7 @@ export default function SkillSearchPage({
                 onClose={modalClose}
                 title="Connection Request"
               >
-                <ConnectionRequestModal
+                <ConnectionRequestForm
                   profileId={modalPayload?.id!}
                   profileName={modalPayload?.name.first!}
                 />

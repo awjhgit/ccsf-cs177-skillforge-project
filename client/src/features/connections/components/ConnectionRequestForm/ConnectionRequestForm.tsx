@@ -1,15 +1,15 @@
 import Button from "../../../../components/Button/Button";
-import "./ConnectionRequestModal.css";
+import "./ConnectionRequestForm.css";
 
-interface ConnectionRequestModalProps {
+interface ConnectionRequestFormProps {
   profileId: number;
   profileName: string;
 }
 
-export default function ConnectionRequestModal({
+export default function ConnectionRequestForm({
   profileId,
   profileName,
-}: ConnectionRequestModalProps) {
+}: ConnectionRequestFormProps) {
   return (
     <>
       <p>
