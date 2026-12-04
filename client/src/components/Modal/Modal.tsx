@@ -18,7 +18,6 @@ export default function useModal({
   return (
     <div
       className="modal-backdrop"
-      onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
