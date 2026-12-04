@@ -6,11 +6,13 @@ import "./UserProfileCard.css";
 interface UserProfileCardProps {
   profile: UserProfile | null;
   onConnectClick: (profile: UserProfile) => void;
+  onViewProfileClick: (profile: UserProfile) => void;
 }
 
 export default function UserProfileCard({
   profile,
   onConnectClick,
+  onViewProfileClick,
 }: UserProfileCardProps) {
   if (!profile) {
     return (
@@ -55,7 +57,7 @@ export default function UserProfileCard({
           isPrimary={false}
           type="button"
           text="View Profile"
-          onClick={() => {}}
+          onClick={() => onViewProfileClick(profile)}
         />
         <Button
           isPrimary={true}

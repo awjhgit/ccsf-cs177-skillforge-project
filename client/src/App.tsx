@@ -12,6 +12,7 @@ import ProfileEditPage from "./pages/ProfileEditPage";
 import SkillSearchPage from "./pages/SkillSearchPage/SkillSearchPage";
 import Footer from "./components/Footer/Footer";
 import "./styles/App.css";
+import type { User } from "./types/user";
 
 export default function App() {
   const {
@@ -48,7 +49,14 @@ export default function App() {
   }
 
   const isActive = currentUser?.status === "Active";
-
+  const mockUser: User = {
+    id: 1042,
+    name: "Maya Lin",
+    email: "maya.lin@example.com",
+    department: "Product Engineering",
+    role: "Admin",
+    status: "Active",
+  };
   return (
     <BrowserRouter>
       <Header
@@ -92,6 +100,10 @@ export default function App() {
               />
             </ProtectedRoute>
           }
+        />
+        <Route
+          path="/profile/:profile_id"
+          element={<ProfilePage user={mockUser} onSessionExpired={()=>{}} />}
         />
         <Route
           path="/profile/edit"

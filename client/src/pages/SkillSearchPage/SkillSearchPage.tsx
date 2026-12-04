@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import PageHeader from "./PageHeader/PageHeader";
 import { api } from "../../services/api";
 import "./SkillSearchPage.css";
@@ -90,6 +91,11 @@ export default function SkillSearchPage({
     modalOpen(profile);
   }
 
+  const navigate = useNavigate();
+  function onViewProfileClick(profile: UserProfile) {
+    navigate(`/profile/${profile.id}`);
+  }
+
   // ===================================
   // Mock Data Setup -- End
   // ===================================
@@ -124,6 +130,7 @@ export default function SkillSearchPage({
             <ProfileResultsPanel
               results={mockfilteredAndSortedResults}
               resultCount={mockresultCount}
+              onViewProfileClick={onViewProfileClick}
               onConnectClick={onConnectionClick}
               onResetFilters={mockresetFilters}
             />

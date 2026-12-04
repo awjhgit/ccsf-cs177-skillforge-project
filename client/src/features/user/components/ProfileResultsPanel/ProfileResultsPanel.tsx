@@ -6,6 +6,7 @@ interface ProfileResultsPanelProps {
   results: UserProfile[];
   resultCount: number;
   onConnectClick: (profile: UserProfile) => void;
+  onViewProfileClick: (profile: UserProfile) => void;
   onResetFilters: () => void;
 }
 
@@ -13,6 +14,7 @@ export default function ProfileResultsPanel({
   results,
   resultCount,
   onConnectClick,
+  onViewProfileClick,
   onResetFilters,
 }: ProfileResultsPanelProps) {
   const haveResults = resultCount != 0;
@@ -42,6 +44,7 @@ export default function ProfileResultsPanel({
           <UserProfileCard
             key={profile.id}
             profile={profile}
+            onViewProfileClick={onViewProfileClick}
             onConnectClick={onConnectClick}
           />
         ))}
